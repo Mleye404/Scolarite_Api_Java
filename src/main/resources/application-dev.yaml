@@ -1,0 +1,7 @@
+scolarite:
+  responsable:
+    prenom: Saliou
+    nom: Sene
+    email: ssene@ept.edu.sn
+  tests:
+    nbEtudiants: 100

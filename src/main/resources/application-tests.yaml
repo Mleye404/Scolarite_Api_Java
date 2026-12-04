@@ -1,0 +1,7 @@
+test:
+  nbEtudiants: 10000
+scolarite:
+  responsable:
+    prenom: Idrissa
+    nom: Gueye
+    email: gueyeidi@ept.edu.sn
