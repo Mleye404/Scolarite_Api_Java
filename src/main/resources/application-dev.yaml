@@ -4,4 +4,6 @@ scolarite:
     nom: Sene
     email: ssene@ept.edu.sn
   tests:
-    nbEtudiants: 100
+    nbEtudiants: ${NB_ETUDIANTS}
+    tauxHommes: ${TAUX_HOMMES}
+    tauxFemmes: ${TAUX_FEMMES}

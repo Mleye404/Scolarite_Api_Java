@@ -1,42 +1,42 @@
-  # Configuration principale de l'application
-  spring:
-    application:
-      name: ept-scolarite-api
+# Configuration principale de l'application
+spring:
+  application:
+    name: ept-scolarite-api
 
-    # Connexion à la base de données MySQL
-    datasource:
-      url: jdbc:mysql://localhost:3306/${DB_NAME:milia_scolarite}
-      username: ${DB_USER}
-      password: ${DB_PWD}
-      driver-class-name: com.mysql.cj.jdbc.Driver
+  # Connexion à la base de données MySQL
+  datasource:
+    url: jdbc:mysql://localhost:3306/${DB_NAME:milia_scolarite}
+    username: ${DB_USER}
+    password: ${DB_PWD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
 
-    # Configuration JPA / Hibernate
-    jpa:
-      hibernate:
-        ddl-auto: create # Supprime et recrée les tables au démarrage
-      show-sql: true # Affiche les requêtes SQL dans la console
+  # Configuration JPA / Hibernate
+  jpa:
+    hibernate:
+      ddl-auto: create
+    show-sql: true # Affiche les requêtes SQL dans la console
 
-    # Profil Spring actif par défaut
-    profiles:
-      active:
-        - ${SCOLARITE_RUN_ENV}
-        - ${SCOLARITE_DB_ENV}
+  # Profil Spring actif par défaut
+  profiles:
+    active:
+      - ${SCOLARITE_RUN_ENV}
+      - ${SCOLARITE_DB_ENV}
 
 
-  # Configuration du serveur
-  server:
-    port: 8090
+# Configuration du serveur
+server:
+  port: 8090
 
-  # Informations du responsable de la scolarité
-  scolarite:
-    responsable:
-      prenom: Mamadou
-      nom: Diallo
-      email: mdiallo@ept.edu.sn
+# Informations du responsable de la scolarité
+scolarite:
+  responsable:
+    prenom: Mamadou
+    nom: Diallo
+    email: mdiallo@ept.edu.sn
 
-  logging:
-    level:
-      root: warn
-      sn:
-        edu:
-          ept: trace
+logging:
+  level:
+    root: warn
+    sn:
+      edu:
+        ept: trace

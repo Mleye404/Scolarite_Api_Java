@@ -25,7 +25,10 @@ public class InitEtudiant implements CommandLineRunner {
 
     @Value("${scolarite.tests.nbEtudiants}")
     private Integer nbEtudiantsToCreate;
-    private double tauxHommes= 0.45;
+    @Value("${scolarite.tests.tauxHommes}")   // AJOUT Q1
+    private Double tauxHommes;
+    @Value("${scolarite.tests.tauxFemmes}")   // AJOUT Q1
+    private Double tauxFemmes;
     private Double tauxSN=0.97;
 
 
@@ -43,6 +46,11 @@ public class InitEtudiant implements CommandLineRunner {
             for (int i=0;i<nbEtudiantsToCreate;i++){
                 Etudiant e =generateEtudiant();
                 etudiantRepository.save(e);
+
+                // AJOUT Q3 : 1re lettre du prénom . nom + id
+                e.setEmail(e.getPrenom().substring(0,1).toLowerCase() + "." + e.getNom().toLowerCase() + e.getId() + "@ept.edu.sn");
+                etudiantRepository.save(e);
+
                 log.info("etudiant genere : {}", e);
 
             }
@@ -82,6 +90,20 @@ public class InitEtudiant implements CommandLineRunner {
         e.setPrenom(randomValue(prenomsTab));
         e.setNom(randomValue(nomsTab));
         e.setGenre(genre);
+
+        // AJOUT Q2 : date de naissance (entre 22 et 35 ans)
+        Random random = new Random();
+        int age = 22 + random.nextInt(14);
+        int jours = random.nextInt(365);
+        e.setDateNaissance(LocalDate.now().minusYears(age).minusDays(jours));
+
+        // AJOUT Q4 : mot de passe de 5 caractères
+        String caracteres = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+        String motDePasse = "";
+        for (int i=0;i<5;i++){
+            motDePasse = motDePasse + caracteres.charAt(random.nextInt(caracteres.length()));
+        }
+        e.setMotDePasse(motDePasse);
 
         return e;
 

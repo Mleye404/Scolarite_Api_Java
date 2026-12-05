@@ -46,8 +46,13 @@ public class Etudiant {
 
     private Boolean isSenegalais;
 
+    private String email;
+
+    private String motDePasse;
+
     @Override
     public String toString() {
-        return "id=" + id + " prenom:" + prenom + " senegalais=" + isSenegalais + " genre=" + genre;
+        return "id=" + id + " prenom:" + prenom + " nom:" + nom + " senegalais=" + isSenegalais + " genre=" + genre
+                + " dateNaissance=" + dateNaissance + " email=" + email + " mdp=" + motDePasse;
     }
 }
