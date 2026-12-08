@@ -6,4 +6,4 @@ scolarite:
   tests:
     nbEtudiants: ${NB_ETUDIANTS}
     tauxHommes: ${TAUX_HOMMES}
-    tauxFemmes: ${TAUX_FEMMES}
+    tauxSenegalais: ${TAUX_SENEGALAIS}

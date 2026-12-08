@@ -25,11 +25,10 @@ public class InitEtudiant implements CommandLineRunner {
 
     @Value("${scolarite.tests.nbEtudiants}")
     private Integer nbEtudiantsToCreate;
-    @Value("${scolarite.tests.tauxHommes}")   // AJOUT Q1
+    @Value("${scolarite.tests.tauxHommes}")       // AJOUT Q1
     private Double tauxHommes;
-    @Value("${scolarite.tests.tauxFemmes}")   // AJOUT Q1
-    private Double tauxFemmes;
-    private Double tauxSN=0.97;
+    @Value("${scolarite.tests.tauxSenegalais}")   // AJOUT Q1
+    private Double tauxSenegalais;
 
 
     private final EtudiantRepository etudiantRepository;
@@ -65,7 +64,7 @@ public class InitEtudiant implements CommandLineRunner {
         String [] nomsTab;
         String [] prenomsTab;
         Genre genre;
-        if(Math.random()<tauxSN){
+        if(Math.random()<tauxSenegalais){
             e.setIsSenegalais(true);
             nomsTab=DataGenUtils.NOMS_SN;
             if (Math.random()<tauxHommes){
